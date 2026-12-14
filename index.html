@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1b">
+  <title>Operator Pingwina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Operator Pingwina — strona główna">
+        <span class="brand-mark">🐧</span>
+        <span><strong>Operator</strong><small> PINGWINA</small></span>
+      </a>
+      <div class="workspace-label">PRZESTRZEŃ ROBOCZA</div>
+      <nav class="main-nav" aria-label="Główna nawigacja">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Pulpit</button>
+        <button class="nav-item" data-view="projects"><span>▦</span> Projekty</button>
+        <button class="nav-item" data-view="files"><span>▤</span> Pliki</button>
+        <button class="nav-item" data-view="ai"><span>✳</span> Pingwin AI <i class="soon">WKRÓTCE</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Centrum dowodzenia</b><small>Wersja 0.1 · prototyp</small></div></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Ustawienia</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Operator</span><span class="crumb-sep">/</span><b id="page-name">Pulpit</b></div>
+        <div class="top-actions"><span class="connection"><span class="status-dot"></span> Lokalny pulpit</span><button class="avatar" title="Pingwin">🐧</button></div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><p class="eyebrow">TWOJE CENTRUM DOWODZENIA</p><h1 id="welcome-title">Witaj w bazie, Pingwinie<span class="accent">.</span></h1><p class="subheading">Wszystkie pomysły, projekty i narzędzia — w jednym miejscu.</p></div>
+          <button class="primary-button" id="new-project"><span>＋</span> Nowy projekt</button>
+        </div>
+
+        <section class="stats-grid" aria-label="Statystyki">
+          <article class="stat-card"><span class="stat-icon purple">▦</span><div><small>Twoje projekty</small><strong id="project-count">3</strong></div><span class="stat-foot">w przestrzeni roboczej</span></article>
+          <article class="stat-card"><span class="stat-icon cyan">▤</span><div><small>Pliki</small><strong>—</strong></div><span class="stat-foot">moduł w przygotowaniu</span></article>
+          <article class="stat-card"><span class="stat-icon orange">✳</span><div><small>Asystent AI</small><strong class="status-text">W planach</strong></div><span class="stat-foot">połączymy go w kolejnym etapie</span></article>
+        </section>
+
+        <section class="section-block" id="projects-section">
+          <div class="section-heading"><div><p class="eyebrow">TWOJA PRACA</p><h2>Ostatnie projekty</h2></div><button class="text-button" data-view="projects">Wszystkie projekty <span>→</span></button></div>
+          <div class="project-grid" id="project-grid"></div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel next-panel"><div class="panel-heading"><span class="panel-icon">✦</span><div><h3>Następny krok</h3><small>Rozbudowujemy bazę Operatora</small></div></div><p>To pierwsza wersja pulpitu. Następnie dodamy prawdziwe zarządzanie plikami, edytor kodu i połączenie z AI.</p><div class="progress-track"><span></span></div><small class="muted">Etap 1 · Interfejs i projekty</small></article>
+          <article class="panel idea-panel"><span class="idea-glow"></span><p class="eyebrow">POMYSŁ DNIA</p><h3>Jeden mózg.<br><span class="accent">Wiele projektów.</span></h3><p>Operator ma pomagać Ci rozwijać wszystkie Twoje pomysły bez skakania między dziesiątkami narzędzi.</p><span class="penguin-large">🐧</span></article>
+        </section>
+        <footer>🐧 Operator Pingwina <span>Tworzymy coś własnego.</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="project-dialog" class="modal">
+    <form id="project-form" method="dialog">
+      <div class="modal-top"><div><p class="eyebrow">NOWA PRZESTRZEŃ</p><h2>Dodaj projekt</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Zamknij">✕</button></div>
+      <label for="project-name">Nazwa projektu</label><input id="project-name" name="name" maxlength="48" placeholder="Np. Moja nowa gra" required>
+      <label for="project-description">Krótki opis</label><textarea id="project-description" name="description" maxlength="140" placeholder="Co chcesz stworzyć?"></textarea>
+      <label for="project-icon">Ikona</label><select id="project-icon" name="icon"><option>🚀</option><option>🌐</option><option>🎮</option><option>🐧</option><option>💡</option><option>🧪</option><option>🧰</option></select>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="cancel-dialog">Anuluj</button><button type="submit" class="primary-button">Utwórz projekt</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
