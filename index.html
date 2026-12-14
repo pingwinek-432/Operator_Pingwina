@@ -18,11 +18,11 @@
       <nav class="main-nav" aria-label="Główna nawigacja">
         <button class="nav-item active" data-view="home"><span>⌂</span> Pulpit</button>
         <button class="nav-item" data-view="projects"><span>▦</span> Projekty</button>
+        <button class="nav-item" data-view="editor"><span>⌘</span> Edytor kodu</button>
         <button class="nav-item" data-view="files"><span>▤</span> Pliki</button>
-        <button class="nav-item" data-view="ai"><span>✳</span> Pingwin AI <i class="soon">WKRÓTCE</i></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="status-card"><span class="status-dot"></span><div><b>Centrum dowodzenia</b><small>Wersja 0.1 · prototyp</small></div></div>
+        <div class="status-card"><span class="status-dot"></span><div><b>Centrum dowodzenia</b><small>Wersja 0.2 · edytor</small></div></div>
         <button class="nav-item" data-view="settings"><span>⚙</span> Ustawienia</button>
       </div>
     </aside>
@@ -30,7 +30,7 @@
     <main class="main-area">
       <header class="topbar">
         <div class="breadcrumb"><span>Operator</span><span class="crumb-sep">/</span><b id="page-name">Pulpit</b></div>
-        <div class="top-actions"><span class="connection"><span class="status-dot"></span> Lokalny pulpit</span><button class="avatar" title="Pingwin">🐧</button></div>
+        <div class="top-actions"><span class="connection"><span class="status-dot"></span> Praca w przeglądarce</span><button class="avatar" title="Pingwin">🐧</button></div>
       </header>
 
       <section class="content">
@@ -41,8 +41,8 @@
 
         <section class="stats-grid" aria-label="Statystyki">
           <article class="stat-card"><span class="stat-icon purple">▦</span><div><small>Twoje projekty</small><strong id="project-count">3</strong></div><span class="stat-foot">w przestrzeni roboczej</span></article>
-          <article class="stat-card"><span class="stat-icon cyan">▤</span><div><small>Pliki</small><strong>—</strong></div><span class="stat-foot">moduł w przygotowaniu</span></article>
-          <article class="stat-card"><span class="stat-icon orange">✳</span><div><small>Asystent AI</small><strong class="status-text">W planach</strong></div><span class="stat-foot">połączymy go w kolejnym etapie</span></article>
+          <article class="stat-card"><span class="stat-icon cyan">⌘</span><div><small>Edytor kodu</small><strong class="status-text">Gotowy</strong></div><span class="stat-foot">HTML · CSS · JavaScript</span></article>
+          <article class="stat-card"><span class="stat-icon orange">☁</span><div><small>Asystent</small><strong class="status-text">ChatGPT</strong></div><span class="stat-foot">pomoc dostępna w tej rozmowie</span></article>
         </section>
 
         <section class="section-block" id="projects-section">
@@ -50,9 +50,32 @@
           <div class="project-grid" id="project-grid"></div>
         </section>
 
-        <section class="bottom-grid">
-          <article class="panel next-panel"><div class="panel-heading"><span class="panel-icon">✦</span><div><h3>Następny krok</h3><small>Rozbudowujemy bazę Operatora</small></div></div><p>To pierwsza wersja pulpitu. Następnie dodamy prawdziwe zarządzanie plikami, edytor kodu i połączenie z AI.</p><div class="progress-track"><span></span></div><small class="muted">Etap 1 · Interfejs i projekty</small></article>
-          <article class="panel idea-panel"><span class="idea-glow"></span><p class="eyebrow">POMYSŁ DNIA</p><h3>Jeden mózg.<br><span class="accent">Wiele projektów.</span></h3><p>Operator ma pomagać Ci rozwijać wszystkie Twoje pomysły bez skakania między dziesiątkami narzędzi.</p><span class="penguin-large">🐧</span></article>
+        <section class="editor-section" id="editor-section" hidden>
+          <div class="editor-heading">
+            <div><p class="eyebrow">WARSZTAT PROGRAMISTYCZNY</p><h2>Edytor kodu</h2><p class="editor-description">Pisz HTML, CSS i JavaScript, a wynik oglądaj w podglądzie obok.</p></div>
+            <div class="editor-actions"><span class="save-indicator" id="save-indicator">● Zapis lokalny</span><button class="secondary-button" id="reset-code">Przywróć przykład</button><button class="primary-button" id="run-code">▶ Uruchom</button></div>
+          </div>
+          <div class="editor-workspace">
+            <section class="code-panel">
+              <div class="file-tabs" role="tablist" aria-label="Pliki kodu">
+                <button class="file-tab active" data-file="html" role="tab">index.html</button>
+                <button class="file-tab" data-file="css" role="tab">style.css</button>
+                <button class="file-tab" data-file="js" role="tab">script.js</button>
+              </div>
+              <div class="code-label"><span id="active-file-label">index.html</span><span>EDYTOR TEKSTU</span></div>
+              <textarea id="code-editor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Kod projektu"></textarea>
+              <div class="editor-hint">Wskazówka: zmiany zapisują się automatycznie w tej przeglądarce. Kliknij „Uruchom”, aby odświeżyć podgląd.</div>
+            </section>
+            <section class="preview-panel">
+              <div class="preview-toolbar"><div><span class="preview-dot"></span><b>Podgląd na żywo</b></div><button class="icon-button" id="refresh-preview" title="Odśwież podgląd">↻</button></div>
+              <iframe id="preview-frame" title="Podgląd strony" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+            </section>
+          </div>
+        </section>
+
+        <section class="bottom-grid" id="home-bottom">
+          <article class="panel next-panel"><div class="panel-heading"><span class="panel-icon">✦</span><div><h3>Następny krok</h3><small>Rozbudowujemy bazę Operatora</small></div></div><p>Edytor kodu już działa. Kolejne kroki to zarządzanie plikami projektów, import i eksport oraz połączenie z GitHub.</p><div class="progress-track"><span></span></div><small class="muted">Etap 2 · Edytor HTML, CSS i JS</small></article>
+          <article class="panel idea-panel"><span class="idea-glow"></span><p class="eyebrow">NASZA ZASADA</p><h3>Jeden mózg.<br><span class="accent">Wiele projektów.</span></h3><p>Asystentem będzie ChatGPT — nie tworzymy teraz osobnego Pingwin AI.</p><span class="penguin-large">🐧</span></article>
         </section>
         <footer>🐧 Operator Pingwina <span>Tworzymy coś własnego.</span></footer>
       </section>
