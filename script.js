@@ -161,7 +161,7 @@ function runPreview() {
   const css = (workspace.css || "").replace(/<\/style/gi, "<\\/style");
   const js = (workspace.js || "").replace(/<\/script/gi, "<\\/script");
   const styleTag = "<style>\n" + css + "\n</style>";
-  const scriptTag = "<script>\n" + js + "\n<\\/script>";
+  const scriptTag = "<script>\n" + js + "\n</scr" + "ipt>";
   let output = html;
   if (/<\/head>/i.test(output)) {
     output = output.replace(/<\/head>/i, styleTag + "\n</head>");
