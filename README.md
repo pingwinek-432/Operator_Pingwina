@@ -12,6 +12,7 @@ Operator Pingwina to osobiste centrum dowodzenia projektami — miejsce do tworz
 - Ręczne uruchamianie i odświeżanie podglądu.
 - Automatyczny zapis kodu i listy projektów w pamięci lokalnej przeglądarki.
 - Przykładowy szablon strony włoskiej z sekcjami Attività i Contatto oraz odnośnikiem do https://boruja.org/.
+- Włoski szablon zawiera mechanikę XP, sklepik z rybami, bonus ×2 na godzinę, karmienie pingwinka na 3 godziny i nagrody za zadania.
 
 ## Asystent
 
