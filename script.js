@@ -373,8 +373,14 @@ function renderProjects() {
     const open = document.createElement("button");
     open.className = "project-open";
     open.type = "button";
-    open.textContent = "Otwórz w edytorze →";
-    open.addEventListener("click", () => openEditor(project));
+    open.textContent = project.id === "italian-site" ? "Otwórz stronę →" : "Otwórz w edytorze →";
+    open.addEventListener("click", () => {
+      if (project.id === "italian-site") {
+        window.location.href = "https://pingwinek-432.github.io/wloski/";
+        return;
+      }
+      openEditor(project);
+    });
     card.append(top, title, description, open);
     projectGrid.append(card);
   });
