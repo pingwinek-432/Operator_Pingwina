@@ -1,3 +1,21 @@
+const themeStorageKey = "operator-pingwina-theme-v1";
+const themes = ["italy-dark","italy-light","fire-light","fire-dark","ocean-light","ocean-dark","neon"];
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(themeStorageKey);
+    return themes.includes(saved) ? saved : "italy-dark";
+  } catch { return "italy-dark"; }
+}
+function applyTheme(theme) {
+  const selected = themes.includes(theme) ? theme : "italy-dark";
+  document.body.dataset.theme = selected;
+  document.documentElement.style.colorScheme = ["italy-dark","fire-dark","ocean-dark","neon"].includes(selected) ? "dark" : "light";
+  try { localStorage.setItem(themeStorageKey, selected); } catch {}
+  const select = document.querySelector("#operator-theme-select");
+  if (select) select.value = selected;
+}
+applyTheme(getSavedTheme());
+
 const starterProjects = [
   {id:"italian-site",name:"Strona włoska",description:"Witryna poświęcona działalności i informacjom po włosku.",icon:"🇮🇹",type:"Strona internetowa"},
   {id:"pingwinblok",name:"PingwinBlok",description:"Własny edytor programowania inspirowany Scratch.",icon:"🐧",type:"Aplikacja"},
@@ -451,6 +469,22 @@ function showView(view) {
   label.className = "project-tag";
   label.textContent = "MODUŁ W PRZYGOTOWANIU";
   placeholder.append(symbol,heading,text,label);
+  if (view === "settings") {
+    const themeWrap = document.createElement("div");
+    themeWrap.className = "theme-settings-card";
+    const themeTitle = document.createElement("h3");
+    themeTitle.textContent = "🎨 Motyw kolorystyczny";
+    const themeDescription = document.createElement("p");
+    themeDescription.textContent = "Wybierz wygląd całego Operatora.";
+    const themeSelect = document.createElement("select");
+    themeSelect.id = "operator-theme-select";
+    themeSelect.setAttribute("aria-label", "Wybierz motyw kolorystyczny");
+    themeSelect.innerHTML = '<option value="italy-dark">🇮🇹 Włoska flaga (ciemny)</option><option value="italy-light">🇮🇹 Włoska flaga (jasny)</option><option value="fire-light">🔥 Ognisty (jasny)</option><option value="fire-dark">🌋 Ognisty (ciemny)</option><option value="ocean-light">🌊 Ocean (jasny)</option><option value="ocean-dark">🌌 Ciemny ocean</option><option value="neon">💜 Neonowy</option>';
+    themeSelect.value = getSavedTheme();
+    themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
+    themeWrap.append(themeTitle, themeDescription, themeSelect);
+    placeholder.append(themeWrap);
+  }
   placeholder.hidden = false;
   document.querySelector("#welcome-title").textContent = title + ".";
   document.querySelector(".subheading").textContent = "Ten moduł będziemy budować krok po kroku.";
